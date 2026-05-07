@@ -70,56 +70,61 @@ Esta es la frase que da nombre al dominio y que define el espíritu de toda la w
 
 ## 5. Estructura de carpetas
 
+> Estructura de Fase 1. Los comentarios `# F2/F3/F4 añade:` indican qué se incorpora en fases posteriores.
+
 ```
 noestasroto/
-├── CLAUDE.md                    ← este archivo
-├── specs/                       ← especificaciones por área
-├── README.md                    ← cómo arrancar localmente
+├── CLAUDE.md                            ← este archivo
+├── DESIGN.md                            ← sistema de diseño formal
+├── specs/                               ← especificaciones por área
+├── README.md
 ├── package.json
-├── next.config.mjs              ← output: 'export'
+├── next.config.mjs                      ← output: 'export'
 ├── tailwind.config.ts
 ├── tsconfig.json
 ├── public/
-│   ├── og/                      ← imágenes Open Graph
-│   ├── books/                   ← portada del libro, imágenes producto
+│   ├── og/                              ← imágenes Open Graph
+│   ├── books/                           ← portada del libro
 │   └── favicon.ico
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx           ← layout global, fuentes, header, footer
-│   │   ├── page.tsx             ← home /
+│   │   ├── layout.tsx                   ← layout global, fuentes, header, footer
+│   │   ├── page.tsx                     ← home /
 │   │   ├── mi-historia/page.tsx
 │   │   ├── libro/page.tsx
-│   │   ├── recursos/page.tsx
-│   │   ├── ayuda/page.tsx       ← teléfonos de ayuda (CRÍTICA)
-│   │   ├── blog/
-│   │   │   ├── page.tsx         ← listado
-│   │   │   └── [slug]/page.tsx  ← artículo
-│   │   ├── testimonios/page.tsx
+│   │   ├── recursos/page.tsx            ← hub: asociaciones, lecturas, enlaces
+│   │   ├── ayuda/page.tsx               ← teléfonos críticos (URL corta, CRÍTICA)
 │   │   ├── contacto/page.tsx
-│   │   └── legal/
-│   │       ├── privacidad/page.tsx
-│   │       ├── aviso-legal/page.tsx
-│   │       ├── cookies/page.tsx
-│   │       └── condiciones-venta/page.tsx
+│   │   ├── aviso-legal/page.tsx
+│   │   ├── politica-de-privacidad/page.tsx
+│   │   └── politica-de-cookies/page.tsx
+│   │   # F2 añade:  blog/page.tsx, blog/[slug]/page.tsx,
+│   │   #            blog/categoria/[cat]/page.tsx, empezar/page.tsx
+│   │   # F3 añade:  tienda/page.tsx, tienda/checkout/exito/page.tsx,
+│   │   #            tienda/checkout/cancelado/page.tsx,
+│   │   #            condiciones-de-venta/page.tsx, devoluciones-envios/page.tsx
+│   │   # F4 añade:  testimonios/page.tsx
 │   ├── components/
 │   │   ├── Header.tsx
-│   │   ├── Footer.tsx
+│   │   ├── Footer.tsx                   ← claro, fondo cream-soft
 │   │   ├── BookCard.tsx
 │   │   ├── NewsletterForm.tsx
-│   │   ├── HelplineBanner.tsx   ← banner discreto con 024 / 116 111
+│   │   ├── HelplineBanner.tsx           ← banner con 024 / 116 111
 │   │   └── ...
-│   ├── content/                 ← contenido en MDX
-│   │   ├── posts/               ← artículos del blog (.mdx)
-│   │   └── testimonios/         ← testimonios moderados
+│   ├── content/
+│   │   └── resources.json               ← recursos de ayuda (F1, JSON no MDX)
+│   │   # F2 añade:  posts/  (artículos del blog en .mdx)
+│   │   # F4 añade:  testimonios/
 │   ├── lib/
-│   │   ├── mdx.ts
-│   │   └── seo.ts
+│   │   ├── seo.ts
+│   │   └── ...                          ← mdx.ts llega en F2
 │   └── styles/
 │       └── globals.css
-└── workers/                     ← Cloudflare Workers (backend)
-    ├── newsletter/              ← suscripción boletín
-    ├── contact/                 ← formulario contacto
-    └── stripe-webhook/          ← fase 2
+└── workers/                             ← Cloudflare Workers (backend)
+    ├── newsletter/                      ← suscripción boletín (F1)
+    └── contact/                         ← formulario contacto (F1)
+    # F3 añade:  stripe/  (checkout + webhook)
+    # F4 añade:  testimonios/ (moderación)
 ```
 
 ---
