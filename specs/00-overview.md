@@ -47,48 +47,63 @@ Tres segmentos por orden de prioridad:
 - 0 quejas legales o reclamaciones sobre contenido sanitario.
 - 0 incidencias de pago/envío en Fase 2.
 
-## Alcance — Fase 1
+## Alcance — Fase 1 (MVP estático sin blog ni tienda)
 
 Páginas a entregar:
 
 - `/` — Home
 - `/mi-historia` — Quién soy y por qué este proyecto
-- `/libro` — Sobre Atrévete (con enlaces a Amazon)
-- `/recursos` — Hub de recursos (apunta a `/ayuda` y al blog)
-- `/ayuda` — Página crítica con teléfonos de ayuda
-- `/blog` — Listado de artículos
-- `/blog/[slug]` — Artículo individual
-- `/testimonios` — Vacía o con un placeholder explicativo en Fase 1
+- `/libro` — Sobre Atrévete (con enlace a Amazon)
+- `/recursos` — Hub de recursos (asociaciones, lecturas, enlaces)
+- `/ayuda` — Página crítica con teléfonos de ayuda urgente
 - `/contacto` — Contacto
-- `/legal/privacidad`
-- `/legal/aviso-legal`
-- `/legal/cookies`
+- `/aviso-legal`
+- `/politica-de-privacidad`
+- `/politica-de-cookies`
 
-Componentes globales: Header, Footer, NewsletterForm, HelplineBanner, BookCard.
+Componentes globales: Header, Footer (claro, fondo `cream-soft`), NewsletterForm, HelplineBanner, BookCard.
 
 Funcionalidades server-side:
-- Cloudflare Worker para alta de boletín
-- Cloudflare Worker para formulario de contacto
-- Sitemap.xml estático
-- robots.txt
-- RSS feed del blog
+- Cloudflare Worker `noestasroto-newsletter` (alta en Buttondown, doble opt-in)
+- Cloudflare Worker `noestasroto-contact` (Resend + detección de crisis)
+- `sitemap.xml` estático
+- `robots.txt`
 
-Contenido inicial: 5-6 artículos de blog publicados en el día de lanzamiento, escritos por Antonio (revisados con Claude).
+La página `/gracias-por-suscribirte` NO se construye — Buttondown gestiona el doble opt-in.
 
-## Alcance — Fase 2
+Sin contenido editorial inicial. El blog llega en Fase 2.
+
+## Alcance — Fase 2 (Blog)
+
+Añade:
+
+- `/blog` — Listado de artículos
+- `/blog/[slug]` — Artículo individual
+- `/blog/categoria/[cat]` — Filtro por categoría (cuatro categorías cerradas: Cicatriz, Para padres, Adultos, Recursos)
+- `/empezar` — Itinerario comentado, cuando haya ≥8 artículos publicados
+- Sistema MDX: parser de frontmatter, validación de `category`/`sensitive`/`helplineNeeded`, auto-inserción del `HelplineBanner`, `BookCard` automático al cierre
+- `rss.xml` del blog
+- Sitemap actualizado para incluir artículos y `/empezar`
+- Schema.org Article en cada artículo
+
+Lanzamiento con 5-6 artículos publicados antes de anunciar la fase. La home empieza a renderizar los últimos 3 artículos cuando haya ≥3 publicados; antes la sección queda oculta.
+
+## Alcance — Fase 3 (Tienda libro firmado)
 
 Añade:
 
 - `/tienda` — Página de tienda con producto único: libro firmado
 - `/tienda/checkout/exito` — Página tras compra exitosa
 - `/tienda/checkout/cancelado` — Página tras cancelación
-- `/legal/condiciones-venta`
-- `/legal/devoluciones-envios`
-- Worker `stripe-webhook` para procesar pagos
-- Email de confirmación post-pago (probablemente vía Resend o similar)
+- `/condiciones-de-venta`
+- `/devoluciones-envios`
+- Worker `noestasroto-stripe` (checkout + webhook)
+- Email de confirmación post-pago (Resend)
 - Sistema de tracking de pedidos manual (Notion o Airtable + integración mínima)
 
-## Alcance — Fase 3
+**Requiere alta de autónomo.**
+
+## Alcance — Fase 4 (Testimonios moderados)
 
 Añade:
 
@@ -96,7 +111,7 @@ Añade:
 - Worker `submit-testimonio` con moderación manual via email
 - Sección visible de testimonios publicados en `/testimonios`
 
-## Alcance — Fase 4 y posteriores
+## Alcance — Fase 5 y posteriores
 
 NO planificar arquitectura todavía. Ideas tentativas:
 

@@ -7,32 +7,38 @@
 ## Mapa del sitio
 
 ```
-/                                  Home
-├── /mi-historia                   Sobre Antonio
-├── /libro                         El libro
-├── /recursos                      Hub de recursos (índice)
-├── /ayuda                         Teléfonos de ayuda (CRÍTICA)
-├── /blog                          Listado de artículos
-│   └── /blog/[slug]               Artículo individual
-├── /testimonios                   Testimonios (Fase 3)
-├── /contacto                      Contacto
-├── /tienda                        Tienda libro firmado (Fase 2)
-│   ├── /tienda/checkout/exito
-│   └── /tienda/checkout/cancelado
-└── /legal/
-    ├── /legal/privacidad          Política de privacidad
-    ├── /legal/aviso-legal         Aviso legal
-    ├── /legal/cookies             Política de cookies
-    ├── /legal/condiciones-venta   Fase 2
-    └── /legal/devoluciones-envios Fase 2
+/                                  Home                                  F1
+├── /mi-historia                   Sobre Antonio                         F1
+├── /libro                         El libro                              F1
+├── /recursos                      Hub de recursos                       F1
+│   ├── /recursos/bullying-activo  Para quien sufre bullying ahora       F1
+│   ├── /recursos/familias         Para familias                         F1
+│   ├── /recursos/profesionales    Para profesores y orientadores        F1
+│   └── /recursos/adultos          Para adultos con secuelas             F1
+├── /ayuda                         Teléfonos críticos (CRÍTICA)          F1
+├── /contacto                      Contacto                              F1
+├── /aviso-legal                   Aviso legal                           F1
+├── /politica-de-privacidad        Política de privacidad                F1
+├── /politica-de-cookies           Política de cookies                   F1
+├── /blog                          Listado de artículos                  F2
+│   ├── /blog/[slug]               Artículo individual                   F2
+│   └── /blog/categoria/[cat]      Filtro por categoría                  F2
+├── /empezar                       Itinerario (≥8 artículos)             F2
+├── /tienda                        Tienda libro firmado                  F3
+│   ├── /tienda/checkout/exito                                           F3
+│   └── /tienda/checkout/cancelado                                       F3
+├── /condiciones-de-venta                                                F3
+├── /devoluciones-envios                                                 F3
+└── /testimonios                   Testimonios moderados                 F4
 ```
 
 URLs especiales (generadas, no servidas como pages):
 
 - `/sitemap.xml` — sitemap automático
 - `/robots.txt`
-- `/rss.xml` — feed del blog
+- `/rss.xml` — feed del blog (F2)
 - `/og/*.png` — imágenes Open Graph
+- `/404` — fallback de Cloudflare Pages
 - `/api/...` — NO existen. Funciones de servidor van a Workers en otro dominio (`api.noestasroto.com`).
 
 ---
@@ -45,16 +51,13 @@ Aparece en TODAS las páginas. Mismo en mobile y desktop, se colapsa a hamburger
 
 **Nav links** (derecha):
 
-- El libro → `/libro`
-- Mi historia → `/mi-historia`
-- Blog → `/blog`
-- Ayuda → `/ayuda`
+- **F1**: El libro → `/libro` · Mi historia → `/mi-historia` · Recursos → `/recursos` · Ayuda → `/ayuda`
+- **F2** (al lanzar el blog): El libro · Mi historia · Blog → `/blog` · Ayuda. "Recursos" sale del header y queda accesible desde el footer y desde `/ayuda`. Decisión revisable cuando llegue F2.
+- **F3** (al lanzar tienda): añadir Tienda → `/tienda` (revaluar el orden y los 4-5 enlaces totales).
 
 > Solo 4 enlaces. No más. Si una página no encaja en ese top 4, no debe estar en el header.
 
 > **Importante:** "Ayuda" debe estar siempre visible y diferenciado visualmente (puede ser ligeramente destacado, p.ej. con un punto de color o un peso distinto). Es la página más importante del proyecto desde el punto de vista de utilidad social.
-
-En Fase 2 se añade "Tienda" → `/tienda` (sustituye a "El libro" o se queda como 5º enlace; revaluar en su momento).
 
 ---
 
@@ -100,11 +103,11 @@ Aparece en todas las páginas. Tres columnas en desktop, apiladas en mobile.
 
 **En home (`/`):**
 
-1. La frase "No estás roto. Estás escondido." (heroe, gran)
+1. La frase "No estás roto. Estás escondido." (hero, grande)
 2. Una o dos frases de contexto
-3. Dos botones: "Empieza por aquí" → `/mi-historia` y "Necesito ayuda" → `/ayuda`
+3. Dos botones: primario `burgundy` "Empieza por aquí" → `/mi-historia` y secundario outline `ink` "Necesito ayuda" → `/ayuda`
 4. Sección breve sobre el libro con BookCard
-5. Tres últimos artículos del blog (si hay)
+5. Tres últimos artículos del blog **solo si hay ≥3 publicados** (F2+). En F1 esta sección no se renderiza (no se deja placeholder vacío).
 6. Bloque de boletín
 7. Footer
 
@@ -122,11 +125,12 @@ Aparece en todas las páginas. Tres columnas en desktop, apiladas en mobile.
 
 ## Cross-linking interno
 
-- Cada artículo del blog termina con BookCard automático.
+- Cada artículo del blog termina con BookCard automático (F2+).
 - Cada artículo enlaza al menos a otra página del propio sitio (otro artículo, `/recursos`, o `/ayuda` si trata tema sensible).
-- `/mi-historia` enlaza a `/libro` y al blog.
-- `/libro` enlaza a Amazon (externo) y a `/blog` (para conocer al autor).
-- `/recursos` es el hub: enlaza a `/ayuda` y a categorías del blog.
+- `/mi-historia` enlaza a `/libro` y a `/ayuda`. En F2+ además enlaza al blog.
+- `/libro` enlaza a Amazon (externo) y a `/mi-historia`. En F2+ también al blog.
+- `/recursos` es el hub: enlaza a `/ayuda`, a sus subpáginas (`/recursos/bullying-activo`, `/recursos/familias`, `/recursos/profesionales`, `/recursos/adultos`) y, en F2+, a categorías del blog.
+- `/ayuda` es URL corta y memorizable. No incluye newsletter ni BookCard. Al final enlaza a `/recursos` para ampliar.
 
 ---
 
@@ -134,9 +138,11 @@ Aparece en todas las páginas. Tres columnas en desktop, apiladas en mobile.
 
 Páginas existentes pero solo accesibles via enlace directo:
 
-- `/legal/*` — solo desde footer.
-- `/tienda/checkout/exito` y `/cancelado` — solo desde flujo Stripe.
+- Páginas legales (`/aviso-legal`, `/politica-de-privacidad`, `/politica-de-cookies`, y en F3 `/condiciones-de-venta`, `/devoluciones-envios`) — solo desde footer.
+- Subpáginas de `/recursos` (`/recursos/bullying-activo`, `/recursos/familias`, `/recursos/profesionales`, `/recursos/adultos`) — solo desde el propio `/recursos`.
+- `/tienda/checkout/exito` y `/tienda/checkout/cancelado` (F3) — solo desde flujo Stripe.
 - `/og/*` — generadas, no navegables.
+- `/404` — fallback automático.
 
 ---
 

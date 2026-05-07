@@ -12,50 +12,75 @@ El blog **no es un canal de marketing de contenidos**. Es la extensión natural 
 
 ## Categorías cerradas
 
-Solo 4. **No se añaden más sin discusión.**
+Solo 4. **No se añaden más sin discusión.** Coinciden con las definidas en `specs/01-content-strategy.md` §"Categorías editoriales del blog".
 
-| Slug | Nombre visible | Descripción |
-|---|---|---|
-| `bullying-ahora` | Para quien sufre bullying ahora | Para alguien que vive el bullying en el momento |
-| `para-padres` | Para padres y madres | Para familias que detectan bullying en su hijo |
-| `para-profesionales` | Para profesores y profesionales | Material para orientadores, profesores |
-| `el-proceso` | El proceso | Para quien arrastra secuelas: máscara, culpa, perdón propio |
+**Las claves son inglesas** (uso interno en código), **los slugs y labels son españoles** (visibles en URL pública y en UI). Política completa en `CLAUDE.md` §14.
+
+| Key (interno) | Slug (URL) | Label (visible) | Descripción |
+|---|---|---|---|
+| `scar` | `cicatriz` | Cicatriz | Antonio cuenta partes de su propio camino. Personal, autobiográfico. |
+| `parents` | `para-padres` | Para padres | Para familias que sospechan o saben que su hijo o hija sufre bullying. |
+| `adults` | `adultos` | Adultos | Para personas adultas con secuelas o patrones aprendidos en la infancia. Grueso del blog. |
+| `resources` | `recursos` | Recursos | Artículos-recopilación con valor de referencia. Se actualizan en el tiempo. |
 
 **Sin categoría "general" o "otros".** Si un artículo no encaja, se replantea.
 
+Definición canónica en código (F2):
+
+```ts
+export const CATEGORIES = {
+  scar:      { slug: 'cicatriz',    label: 'Cicatriz' },
+  parents:   { slug: 'para-padres', label: 'Para padres' },
+  adults:    { slug: 'adultos',     label: 'Adultos' },
+  resources: { slug: 'recursos',    label: 'Recursos' },
+} as const;
+```
+
+URL pública: `/blog/categoria/cicatriz` (en español). Frontmatter MDX: `category: "scar"` (en inglés).
+
 ## Tipo de artículos por categoría
 
-### `bullying-ahora`
-- Cómo es vivirlo desde dentro (sin dramatizar)
-- Por qué no es culpa de quien lo sufre
-- Cómo pedir ayuda cuando parece imposible
-- Qué hacer cuando los adultos no creen
-- Bullying digital y redes sociales
+### `scar` — Cicatriz
+
+Personal, autobiográfico. Antonio cuenta partes de su propio camino sin reproducir contenido del libro que no esté ya publicado: anécdotas relacionadas, reflexiones posteriores, momentos concretos.
+
+- El día que dejé de pedir perdón por todo
+- Lo que tardé veinte años en decirle a mi madre
+- Por qué dejé de salir los viernes
 - Cuando termina pero queda dentro
 
-### `para-padres`
-- Cómo detectar si tu hijo lo sufre
-- Qué hacer (y qué no) cuando te lo cuenta
-- Hablar con el colegio
+### `parents` — Para padres
+
+Información práctica para familias que sospechan o saben que su hijo o hija sufre bullying. **Cero consejos clínicos. Siempre derivar a profesionales.**
+
+- Señales de que tu hijo puede estar sufriendo bullying en clase
+- Qué decir y qué no decir cuando tu hija te lo cuenta
+- Cómo hablar con el colegio sin empeorar la situación
 - Cuándo cambiar de centro
 - Cómo no añadir presión
 - Cuando descubres que tu hijo es el agresor
 
-### `para-profesionales`
-- Protocolos que funcionan en aula
-- Diferencia entre conflicto y bullying
-- Cómo identificar a la víctima silenciosa
-- Trabajar con el grupo, no solo con los implicados
-- Recursos institucionales en España
+### `adults` — Adultos
 
-### `el-proceso`
+Para personas adultas con secuelas o patrones aprendidos en la infancia. Es el grueso del blog y el principal motor de tráfico.
+
+- Por qué te cuesta tanto decir que no
+- El precio invisible de ser el divertido del grupo
+- Cuando ayudar a los demás es una forma de huir de uno mismo
 - Sobre la máscara
-- Sobre decir sí cuando quieres decir no
 - Sobre el complejo del salvador
 - Sobre la culpa
 - Sobre el perdón propio
-- Sobre cómo llega el cambio
-- Sobre la familia como hogar real
+
+### `resources` — Recursos
+
+Recopilaciones con valor de referencia. Sirven de páginas SEO sólidas y se actualizan en el tiempo.
+
+- Teléfonos y servicios de ayuda contra el bullying en España
+- Libros sobre bullying y trauma infantil que recomiendo
+- Asociaciones contra el acoso escolar por comunidad autónoma
+- Diferencia entre conflicto entre iguales y bullying
+- Protocolos institucionales para profesores y orientadores en España
 
 ## Estructura técnica
 
@@ -65,7 +90,7 @@ Solo 4. **No se añaden más sin discusión.**
 ---
 title: "El día que dejé de pedir permiso para existir"
 slug: "el-dia-que-deje-de-pedir-permiso"
-category: "el-proceso"
+category: "scar"
 date: "2026-06-15"
 excerpt: "Hay un momento — distinto para cada uno — en el que dejas de buscar la aprobación que llevas años persiguiendo. No llega como crees."
 readingTime: 7
@@ -88,7 +113,7 @@ Más cuerpo.
 
 - `title`: máx 70 caracteres. Sin punto final. Sin signos de exclamación.
 - `slug`: kebab-case sin tildes. Único.
-- `category`: una de las 4 cerradas.
+- `category`: una de las 4 keys inglesas (`scar`, `parents`, `adults`, `resources`).
 - `date`: ISO `YYYY-MM-DD`.
 - `excerpt`: 120-180 caracteres. Aparece en listado y al compartir.
 - `readingTime`: minutos (calcular con 200 palabras/minuto).
@@ -118,8 +143,7 @@ Más cuerpo.
    "Sobre máscaras, bullying y el largo camino de vuelta a casa."
 
 [Filtros de categoría]
-   Todos | Para quien sufre bullying ahora | Para padres |
-   Para profesores | El proceso
+   Todos | Cicatriz | Para padres | Adultos | Recursos
 
 [Lista cronológica inversa]
    Cada artículo:
@@ -131,7 +155,7 @@ Más cuerpo.
 [Paginación si >12 artículos]
 ```
 
-Filtros por query string (`?categoria=para-padres`). Sin tags. Sin búsqueda hasta tener 30+ artículos.
+Filtros vía página dedicada (`/blog/categoria/[slug]`, donde `slug` es el slug español: `cicatriz`, `para-padres`, `adultos`, `recursos`). Sin tags. Sin búsqueda hasta tener 30+ artículos.
 
 ## Página de artículo (`/blog/[slug]`)
 
@@ -176,11 +200,11 @@ Filtros por query string (`?categoria=para-padres`). Sin tags. Sin búsqueda has
 
 ## Generación
 
-Build time (SSG). Next.js lee `.mdx` de `/content/posts/`, filtra `draft: false`, ordena por fecha, genera:
+Build time (SSG). Next.js lee `.mdx` de `src/content/posts/`, filtra `draft: false`, ordena por fecha, genera:
 - `/blog` (listado)
 - `/blog/[slug]` (cada artículo)
-- `/blog/categoria/[cat]` (filtros)
-- `/blog/feed.xml` (RSS)
+- `/blog/categoria/[slug]` (filtros, slug español)
+- `/rss.xml` (feed del blog)
 - Sitemap
 
 **Sin base de datos para el blog.** Todo es archivo. Para añadir un artículo: nuevo `.mdx`, commit, push, deploy automático.

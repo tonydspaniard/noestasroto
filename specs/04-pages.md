@@ -14,9 +14,9 @@ Comunicar la propuesta del proyecto en menos de 10 segundos y derivar a la pági
 **1. Hero**
 - Título: **No estás roto. / Estás escondido.** (dos líneas)
 - Subtítulo: *Si alguna vez sentiste que no encajabas, este libro está escrito para ti.*
-- Dos enlaces (no botones primarios):
-  - "Conoce mi historia →" → `/mi-historia`
-  - "Pide ayuda →" → `/recursos-de-ayuda`
+- Dos botones lado a lado:
+  - **Primario** (burgundy `#7a3942`): "Empieza por aquí" → `/mi-historia`
+  - **Secundario** (outline ink): "Necesito ayuda" → `/ayuda`
 
 **2. Sobre el proyecto** (3-4 frases)
 
@@ -42,9 +42,15 @@ Texto base propuesto:
   - **024** — Atención a la conducta suicida (24h, gratuito)
   - **116 111** — ANAR, para menores y familias (24h, gratuito)
   - **112** — Emergencias
-- Botón: "Ver todos los recursos" → `/recursos-de-ayuda`
+- Botón: "Ver todos los recursos" → `/recursos`
 
-**5. Newsletter**
+**5. Últimos artículos del blog** (F2+, condicional)
+- Solo se renderiza cuando existan ≥3 artículos publicados.
+- En F1 esta sección queda **completamente oculta** (no se deja placeholder vacío).
+- Tres tarjetas: categoría · título · excerpt · "Leer →".
+- Enlace al final: "Todos los artículos" → `/blog`.
+
+**6. Newsletter**
 - Título: "Recibe un correo al mes"
 - Subtítulo: *Una idea, una herramienta, una invitación. Nada más.*
 - Form con un solo campo (email) y botón
@@ -53,6 +59,7 @@ Texto base propuesto:
 ### Reglas
 - Home **deliberadamente corta**. 2-3 viewports en móvil.
 - Sin secciones añadidas hasta que la fase siguiente lo justifique.
+- La sección de últimos artículos solo entra cuando se cumple la condición (F2 con ≥3 artículos publicados).
 
 ---
 
@@ -72,7 +79,7 @@ Página de prosa larga, escrita por Antonio en primera persona. 1.000-1.500 pala
 
 [Bloque de cierre — dos puentes claros]
    "Si lo que cuento te suena, el libro entra en detalle." → /libro
-   "Si lo estás pasando mal ahora, no estás solo." → /recursos-de-ayuda
+   "Si lo estás pasando mal ahora, no estás solo." → /ayuda
 ```
 
 Estructura sugerida (Antonio puede ajustar):
@@ -129,12 +136,12 @@ Presentar el libro y facilitar la compra (Amazon en fase 1, firmado en fase 3).
 
 [Bloque de compra]
 
-   --- Fase 1 ---
+   --- Fase 1 / Fase 2 ---
    [Botón primario: Comprar en Amazon]
-      Enlace: https://www.amazon.es/dp/{{ASIN_DEL_LIBRO}}
+      Enlace: https://www.amazon.es/dp/{{PENDING_AUTHOR_ASIN}}
 
    --- Fase 3 ---
-   [Botón primario: Comprar firmado por el autor]   → /libro/firmado
+   [Botón primario: Comprar firmado por el autor]   → /tienda
    [Botón secundario: Comprar en Amazon]            → enlace externo
 
    Texto bajo los botones (fase 3):
@@ -150,47 +157,26 @@ Presentar el libro y facilitar la compra (Amazon en fase 1, firmado en fase 3).
 ```
 
 ### Pendiente
-- ASIN del libro `{{PENDING_AUTHOR}}`
-- URL tienda: `/libro/firmado` o `/tienda` `{{PENDING_DECISION}}`
+- ASIN del libro `{{PENDING_AUTHOR_ASIN}}`
+- URL tienda: `/tienda` (decidido en revisión inicial). `/libro/firmado` no existe.
 
 ---
 
-## /libro/firmado (alias /tienda) — fase 3
+## /tienda — Fase 3
 
 Detallado en `specs/05-shop.md`.
 
 ---
 
-## /recursos-de-ayuda
+## /ayuda y /recursos
 
-Detallado en `specs/07-help-resources.md`.
+Las páginas `/ayuda` (teléfonos críticos, URL corta) y `/recursos` (hub con asociaciones, lecturas, enlaces y subpáginas por situación) se detallan en `specs/07-help-resources.md`. Son dos páginas separadas, deliberadamente.
 
 ---
 
 ## /blog y /blog/[slug]
 
 Detallado en `specs/06-blog.md`.
-
----
-
-## /sobre-antonio
-
-Bio sobria del autor. Más formal que `/mi-historia`. Pensada para periodistas, profesores que quieran invitarlo, lectores que buscan info factual.
-
-```
-[Foto del autor en blanco y negro]
-
-[Bio en tercera persona, 200-400 palabras]
-   {{PENDING_AUTHOR}}
-
-[Trayectoria profesional — si Antonio quiere incluirla]
-
-[Sobre el libro]
-   1-2 frases. Atrévete es su primer libro, publicado en 2026.
-
-[Cómo contactar]
-   → /contacto
-```
 
 ---
 
@@ -268,23 +254,6 @@ Sin imágenes graciosas, sin "404" en grande, sin animaciones.
 
 ---
 
-## /gracias-por-suscribirte
-
-```
-[Título: Gracias]
-
-   Acabas de suscribirte al boletín de noestasroto.com.
-
-   Te llegará un correo de confirmación. Si no lo ves, mira en spam.
-
-   Una vez al mes recibirás una idea, una herramienta o una invitación.
-   No más. Te puedes dar de baja con un click cuando quieras.
-
-   [Volver al inicio →]
-```
-
----
-
 ## /pedido-confirmado (fase 3)
 
 Detallada en `specs/05-shop.md`.
@@ -293,8 +262,9 @@ Detallada en `specs/05-shop.md`.
 
 ## Páginas pendientes de spec
 
-- `/testimonios` y `/testimonios/comparte` — fase 4. Spec se redacta entonces.
-- Páginas de categoría del blog — sin spec separada (sigue el listado general).
+- `/testimonios` y `/testimonios/comparte` — Fase 4. Spec se redacta entonces.
+- `/empezar` — Fase 2 cuando haya ≥8 artículos publicados. Estructura recogida en `specs/12-design-references.md` §6.1.
+- Páginas de categoría del blog — sin spec separada (sigue el listado general en `specs/06-blog.md`).
 
 ---
 

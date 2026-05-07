@@ -133,25 +133,34 @@ noestasroto/
 
 > **Una sesión de Claude debe saber siempre en qué fase estamos antes de codear.** Si el repo no especifica fase actual, preguntar al usuario o asumir Fase 1.
 
-### Fase 1 — Lanzamiento mínimo viable (sin tienda)
+### Fase 1 — MVP estático sin blog ni tienda
 
-Páginas: Inicio, Mi historia, El libro (con enlaces a Amazon), Recursos/Ayuda, Blog (con 5-6 artículos), Contacto, Legal.
-Sin formulario de pago. Sin tienda. El libro se compra en Amazon (enlace externo).
-Boletín activo desde el día 1.
+Páginas: Inicio, Mi historia, El libro (con enlace a Amazon), Recursos (hub), Ayuda (teléfonos críticos), Contacto, Aviso legal, Política de privacidad, Política de cookies.
+
+Componentes globales: Header, Footer (claro, fondo `cream-soft`), NewsletterForm, HelplineBanner, BookCard.
+
+Workers: `noestasroto-newsletter` (Buttondown, doble opt-in) y `noestasroto-contact` (Resend + detección de crisis).
+
+Boletín activo desde el día 1. La página `/gracias-por-suscribirte` NO se construye — Buttondown gestiona el doble opt-in.
+
 **Esta fase se puede lanzar sin tener autónomo dado de alta.**
 
-### Fase 2 — Tienda libro firmado
+### Fase 2 — Blog
 
-Añade `/tienda` con compra Stripe. Requiere autónomo activo, condiciones de venta, política de devoluciones, integración con Correos para envíos. Antonio compra author copies a Amazon, las firma a mano, las envía él mismo.
-**No empezar Fase 2 hasta que Fase 1 esté en producción y Antonio tenga el alta de autónomo.**
+Añade `/blog`, `/blog/[slug]` y `/blog/categoria/[cat]` con sistema MDX y las cuatro categorías cerradas (Cicatriz, Para padres, Adultos, Recursos). Lanzamiento con 5-6 artículos publicados. Añade RSS (`/rss.xml`) y actualiza el sitemap. Cuando haya ≥8 artículos publicados, añadir `/empezar` (itinerario comentado). La home empieza a renderizar los últimos 3 artículos cuando haya ≥3 publicados; antes esa sección queda oculta.
 
-### Fase 3 — Comunidad / testimonios moderados
+### Fase 3 — Tienda libro firmado
 
-Formulario para que lectores envíen su testimonio. Moderación manual. Sección `/testimonios` crecerá orgánicamente.
+Añade `/tienda` con compra Stripe Checkout, `/condiciones-de-venta`, `/devoluciones-envios` e integración con Correos. Antonio compra author copies a Amazon, las firma a mano, las envía él mismo.
+**No empezar Fase 3 hasta que Fase 1 esté en producción y Antonio tenga el alta de autónomo.**
 
-### Fase 4 — (futuro) eBook / audiolibro / talleres
+### Fase 4 — Testimonios moderados
 
-Pendiente. No invertir esfuerzo en preparar arquitectura para esto todavía.
+Formulario en `/testimonios` para enviar testimonio. Moderación manual vía email. La sección crecerá orgánicamente.
+
+### Fase 5 — Extensiones (futuro)
+
+Pendiente. No invertir esfuerzo en preparar arquitectura. Ideas tentativas: eBook (Kindle), audiolibro, charlas presenciales, versión inglesa.
 
 ---
 
@@ -283,7 +292,49 @@ git push origin main
 
 ## 13. Contacto y autoría
 
-Toda la propiedad intelectual del libro y los textos firmados es de Antonio Ramírez Cobos. La web es un proyecto personal sin entidad jurídica detrás (en Fase 1) y futuramente bajo el alta de autónomo del autor (Fase 2 en adelante). Cuando se vendan productos, el responsable legal es el propio Antonio.
+Toda la propiedad intelectual del libro y los textos firmados es de Antonio Ramírez Cobos. La web es un proyecto personal sin entidad jurídica detrás (en Fase 1) y futuramente bajo el alta de autónomo del autor (Fase 3 en adelante). Cuando se vendan productos, el responsable legal es el propio Antonio.
+
+---
+
+## 14. Política de idioma del código
+
+Todo el código y los comentarios van en **inglés**. Todo el contenido visible al usuario va en **español**. La documentación del proyecto (este archivo, DESIGN.md, specs/, README.md) se mantiene en español — son documentos de producto para Antonio, no traducir.
+
+### En inglés (código)
+
+- Nombres de archivos, variables, funciones, tipos e interfaces.
+- Comentarios y JSDoc.
+- Mensajes de commit.
+- `console.log` / `console.error`.
+- Claves de objetos internos (props, configs, enums).
+- Claves del frontmatter MDX (`title`, `slug`, `category`, `publishedAt`, `description`…).
+- Variables de entorno (`SITE_URL`, `BUTTONDOWN_API_KEY`…).
+- Tokens del DESIGN.md (`cream`, `ink`, `burgundy`, `paper`…).
+
+### En español (visible al usuario)
+
+- Slugs de URL: `/mi-historia`, `/aviso-legal`, `/politica-de-privacidad`.
+- Cualquier string que renderice un componente al usuario.
+- Labels de categoría visibles, valores de `title`/`description`/meta description/OG title del frontmatter.
+- Contenido completo de los archivos MDX (cuerpo del artículo).
+- Mensajes de error visibles, validaciones de formulario, microcopy.
+
+### Caso específico: categorías del blog (F2)
+
+Estructura con clave inglesa, slug y label en español:
+
+```ts
+export const CATEGORIES = {
+  scar:      { slug: 'cicatriz',    label: 'Cicatriz' },
+  parents:   { slug: 'para-padres', label: 'Para padres' },
+  adults:    { slug: 'adultos',     label: 'Adultos' },
+  resources: { slug: 'recursos',    label: 'Recursos' },
+} as const;
+```
+
+URL pública: `/blog/categoria/cicatriz` (en español).
+Frontmatter MDX: `category: "scar"` (en inglés).
+Código: `CATEGORIES.scar` (en inglés).
 
 ---
 

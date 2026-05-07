@@ -12,7 +12,12 @@
 
 ## Estructura
 
-### Página principal `/recursos-de-ayuda`
+Dos páginas separadas, deliberadamente:
+
+- **`/ayuda`** — página crítica con teléfonos urgentes. **URL corta** para que sea memorizable y compartible. **No incluye newsletter, BookCard ni recursos generales.** Solo crisis.
+- **`/recursos`** — hub amplio con asociaciones, lecturas, enlaces y subpáginas por situación.
+
+### Página `/ayuda`
 
 ```
 [Hero corto]
@@ -31,11 +36,36 @@
 
    112 — Emergencias generales
 
+   717 003 717 — Teléfono de la Esperanza
+
+[Aviso pequeño]
+   "Esta página es un punto de partida. No sustituye atención profesional."
+
+[Enlace al final]
+   "Más recursos (asociaciones, lecturas, enlaces)" → /recursos
+```
+
+**Reglas estrictas de `/ayuda`:**
+- Sin formulario de newsletter.
+- Sin BookCard.
+- Sin enlaces externos al libro o a Amazon.
+- Sin imágenes decorativas.
+- Tipografía legible y números a tamaño grande (`display`).
+
+### Página `/recursos`
+
+```
+[Hero corto]
+   "Asociaciones, lecturas y recursos verificados."
+
+[Bloque crítico — pequeño, derivando a /ayuda]
+   "¿Estás en crisis? Llama al 024 (24h, gratuito) o entra en /ayuda."
+
 [Sección "¿Qué te pasa?" — tarjetas grandes clicables]
-   - Estoy sufriendo bullying ahora     → /recursos-de-ayuda/bullying-activo
-   - Mi hijo/a sufre bullying           → /recursos-de-ayuda/familias
-   - Soy profesor/orientador            → /recursos-de-ayuda/profesionales
-   - Cargo con secuelas de hace años    → /recursos-de-ayuda/adultos
+   - Estoy sufriendo bullying ahora     → /recursos/bullying-activo
+   - Mi hijo/a sufre bullying           → /recursos/familias
+   - Soy profesor/orientador            → /recursos/profesionales
+   - Cargo con secuelas de hace años    → /recursos/adultos
 
 [Sección "Asociaciones y recursos"]
    Lista verificada — ver detalle abajo.
@@ -45,11 +75,11 @@
     o reportar uno que ya no funciona, [escríbenos]."
 ```
 
-### Subpáginas — estructura
+### Subpáginas de `/recursos` — estructura
 
 ```
 [Migajas de pan]
-   Inicio > Recursos de ayuda > [Subsección]
+   Inicio > Recursos > [Subsección]
 
 [Título]
 [Subtítulo o introducción breve, 2-3 líneas]
@@ -70,7 +100,7 @@
 
 ## Contenido por subpágina
 
-### `/recursos-de-ayuda/bullying-activo`
+### `/recursos/bullying-activo`
 
 Para quien sufre bullying ahora. Tono cercano, accesible para adolescentes.
 
@@ -89,7 +119,7 @@ Para quien sufre bullying ahora. Tono cercano, accesible para adolescentes.
 - Asociación Española para la Prevención del Acoso Escolar (AEPAE) — `aepae.es`
 - Líneas autonómicas (verificar por comunidad)
 
-### `/recursos-de-ayuda/familias`
+### `/recursos/familias`
 
 Para padres con hijos que sufren bullying.
 
@@ -108,7 +138,7 @@ Para padres con hijos que sufren bullying.
 - Defensor del Menor (por comunidad autónoma)
 - Asociaciones de víctimas y familias
 
-### `/recursos-de-ayuda/profesionales`
+### `/recursos/profesionales`
 
 Para profesores, orientadores, trabajadores sociales.
 
@@ -126,7 +156,7 @@ Para profesores, orientadores, trabajadores sociales.
 - Programa TEI (Tutoría Entre Iguales)
 - Save the Children — guías para centros educativos
 
-### `/recursos-de-ayuda/adultos`
+### `/recursos/adultos`
 
 Para adultos que arrastran secuelas del bullying.
 
@@ -246,21 +276,21 @@ A diferencia del resto de la web (literario, reflexivo), esta sección es **prá
 
 ## Estructura de datos de recursos
 
-Cada recurso en `/content/resources/[slug].mdx` o JSON:
+Recursos almacenados en **JSON, no MDX** (decisión cerrada en revisión inicial). Ubicación: `src/content/resources.json` (array de objetos). Las claves del objeto van en **inglés** (regla de `CLAUDE.md` §14); los valores de texto en **español** (visibles al usuario).
 
 ```json
 {
   "slug": "anar-menores",
   "name": "Fundación ANAR — Línea de menores",
   "phone": "116 111",
-  "phone_label": "Llamada gratuita",
+  "phoneLabel": "Llamada gratuita",
   "url": "https://www.anar.org",
   "schedule": "24 horas, todos los días del año",
   "languages": ["es"],
   "audience": ["menores", "familias"],
-  "categories": ["bullying-ahora", "familias"],
+  "categories": ["bullying-activo", "familias"],
   "description": "Línea telefónica gratuita, anónima y confidencial para niños, adolescentes y adultos relacionados con menores en situación de riesgo.",
-  "verified_at": "2026-05-07",
+  "verifiedAt": "2026-05-07",
   "official": true,
   "tags": ["telefono", "24h", "gratuito", "anonimo"]
 }
@@ -270,5 +300,4 @@ Cada recurso en `/content/resources/[slug].mdx` o JSON:
 
 - Lista exhaustiva por comunidad autónoma `{{PENDING_AUTHOR}}` o investigación dedicada.
 - Verificación inicial de TODOS los teléfonos antes de lanzar `{{PENDING_VERIFICATION}}`.
-- MDX vs JSON para almacenar recursos `{{PENDING_DECISION}}`.
-- Si se incluyen recursos para hispanohablantes fuera de España (México, Argentina, Colombia) `{{PENDING_DECISION}}`.
+- Hispanohablantes fuera de España: **NO en V1** (decidido en revisión inicial — solo España). Reabrir cuando exista demanda real.
